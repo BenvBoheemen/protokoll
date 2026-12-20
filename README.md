@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/36622191/README.md)
 # Protokoll
 
 **Fortlaufende Sitzungsprotokolle direkt in Nextcloud.**
@@ -8,6 +7,8 @@ Protokoll ist eine Nextcloud-App für Gruppen, die sich regelmäßig treffen und
 Protokoll führen, z. B. eine Leiterrunde, einen Vorstand oder ein Team. Tagesordnungspunkte (TOPs) bleiben von Sitzung
 zu Sitzung erhalten. Was sich seit dem letzten Treffen geändert hat, wird automatisch rot markiert.
 Am Ende entsteht mit einem Klick ein sauberes PDF, das direkt in der Nextcloud abgelegt wird.
+
+![Sitzung bearbeiten](screenshots/sitzung.png)
 
 ## Funktionen
 
@@ -24,6 +25,10 @@ Am Ende entsteht mit einem Klick ein sauberes PDF, das direkt in der Nextcloud a
   TOPs lassen sich wieder aufnehmen, nur ihren Inhalt leeren oder ganz löschen.
 - **Gemeinsam arbeiten:** Alle angemeldeten Nutzer der Nextcloud sehen und bearbeiten dieselben Protokolle.
 - **Deutsch und Englisch:** Die Sprache richtet sich nach der Nextcloud-Einstellung.
+
+| Archiv | PDF |
+|---|---|
+| ![Archiv](screenshots/archiv.png) | ![PDF-Protokoll](screenshots/pdf.png) |
 
 ## Installation
 
@@ -47,6 +52,12 @@ Voraussetzungen: Nextcloud 28 bis 35, PHP 8.0 oder neuer.
 
 Die Daten liegen in drei Tabellen der Nextcloud-Datenbank (`oc_prot_meetings`, `oc_prot_tops`, `oc_prot_entries`)
 und werden mit der Nextcloud gesichert. Gespeicherte PDFs liegen als normale Dateien im gewählten Ordner.
+
+## Entwicklung
+
+Eine lokale Test-Nextcloud mit Docker, die VS-Code-Tasks und die Schritte für die Veröffentlichung im App Store
+stehen in der [ANLEITUNG.md](ANLEITUNG.md). Die App braucht keinen Build-Schritt: Backend in PHP, Oberfläche in
+reinem JavaScript. Für die PDFs ist [jsPDF](https://github.com/parallax/jsPDF) (MIT) eingebunden.
 
 ## Lizenz
 

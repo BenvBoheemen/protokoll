@@ -1,0 +1,41 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Test-Nextcloud starten",
+			"type": "shell",
+			"command": "docker compose -f dev/docker-compose.yml up -d; echo; echo 'Nach ca. 1 Minute erreichbar: http://localhost:8080  (admin / admin-test-1234)'",
+			"problemMatcher": []
+		},
+		{
+			"label": "Test-Nextcloud aktualisieren (nach neuer App-Version)",
+			"type": "shell",
+			"command": "docker compose -f dev/docker-compose.yml restart",
+			"problemMatcher": []
+		},
+		{
+			"label": "Test-Nextcloud stoppen",
+			"type": "shell",
+			"command": "docker compose -f dev/docker-compose.yml down",
+			"problemMatcher": []
+		},
+		{
+			"label": "Test-Nextcloud zurücksetzen (alle Testdaten löschen)",
+			"type": "shell",
+			"command": "docker compose -f dev/docker-compose.yml down -v",
+			"problemMatcher": []
+		},
+		{
+			"label": "Test-Nextcloud Log anzeigen",
+			"type": "shell",
+			"command": "docker compose -f dev/docker-compose.yml logs -f --tail 100",
+			"problemMatcher": []
+		},
+		{
+			"label": "Release-Paket bauen (protokoll.tar.gz)",
+			"type": "shell",
+			"command": "docker run --rm -v \"${workspaceFolder}:/src\" -w /src alpine sh dev/build-release.sh",
+			"problemMatcher": []
+		}
+	]
+}
