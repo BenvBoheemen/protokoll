@@ -1,3 +1,43 @@
-build/
+# ------------------------------------------------------------
+# Private Anleitungen und Hilfsdateien (nicht auf GitHub)
+# ------------------------------------------------------------
+ANLEITUNG.md
+ANLEITUNG.pdf
+RELEASE-ANLEITUNG.md
+RELEASE-ANLEITUNG.pdf
+*ANLEITUNG*
+Beispiel-Protokoll.pdf
+screenshot*.png
+
+# ------------------------------------------------------------
+# Schlüssel und Zertifikate – NIEMALS hochladen
+# ------------------------------------------------------------
 *.key
 *.csr
+*.crt
+*.pem
+
+# ------------------------------------------------------------
+# Gebaute Pakete
+# ------------------------------------------------------------
+build/
+release/
+*.tar.gz
+*.zip
+
+# ------------------------------------------------------------
+# System- und Editor-Dateien
+# ------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.log
+.idea/
+
+# ------------------------------------------------------------
+# Optional: Testumgebung ebenfalls privat halten
+# (Raute am Zeilenanfang entfernen, um sie auszuschließen)
+# ------------------------------------------------------------
+# dev/
+# .vscode/
