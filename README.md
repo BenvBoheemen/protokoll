@@ -53,11 +53,6 @@ Voraussetzungen: Nextcloud 28 bis 35, PHP 8.0 oder neuer.
 Die Daten liegen in drei Tabellen der Nextcloud-Datenbank (`oc_prot_meetings`, `oc_prot_tops`, `oc_prot_entries`)
 und werden mit der Nextcloud gesichert. Gespeicherte PDFs liegen als normale Dateien im gewählten Ordner.
 
-## Entwicklung
-
-Eine lokale Test-Nextcloud mit Docker, die VS-Code-Tasks und die Schritte für die Veröffentlichung im App Store
-stehen in der [ANLEITUNG.md](ANLEITUNG.md). Die App braucht keinen Build-Schritt: Backend in PHP, Oberfläche in
-reinem JavaScript. Für die PDFs ist [jsPDF](https://github.com/parallax/jsPDF) (MIT) eingebunden.
 
 ## Lizenz
 
