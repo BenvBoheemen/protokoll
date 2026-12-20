@@ -1,0 +1,33 @@
+<?xml version="1.0"?>
+<info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
+    <id>protokoll</id>
+    <name>Protokoll</name>
+    <summary>Fortlaufende Sitzungsprotokolle mit TOPs, Änderungsmarkierung und Export</summary>
+    <description><![CDATA[Schreibe fortlaufende Sitzungsprotokolle direkt in Nextcloud.
+
+- Tagesordnungspunkte (TOPs) bleiben von Sitzung zu Sitzung erhalten
+- Änderungen seit der letzten Sitzung werden automatisch **rot** markiert
+- Pro Sitzung auswählen, welche TOPs ins Protokoll kommen („Druck“)
+- Export als PDF (Drucken), Word (.docx) und Excel (.xlsx)
+- Alle angemeldeten Nutzer können gemeinsam auf die Protokolle zugreifen]]></description>
+    <version>1.2.1</version>
+    <licence>agpl</licence>
+    <author>Ben</author>
+    <namespace>Protokoll</namespace>
+    <category>office</category>
+    <category>organization</category>
+    <bugs>https://github.com/GITHUB-NAME/protokoll/issues</bugs>
+    <repository type="git">https://github.com/GITHUB-NAME/protokoll</repository>
+    <dependencies>
+        <php min-version="8.0"/>
+        <nextcloud min-version="28" max-version="35"/>
+    </dependencies>
+    <navigations>
+        <navigation>
+            <name>Protokoll</name>
+            <route>protokoll.page.index</route>
+            <icon>app.svg</icon>
+        </navigation>
+    </navigations>
+</info>

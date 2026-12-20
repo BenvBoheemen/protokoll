@@ -1,0 +1,23 @@
+# Lokale Test-Nextcloud mit eingebundener Protokoll-App.
+# Start:  docker compose -f dev/docker-compose.yml up -d
+# Dann im Browser: http://localhost:8080  (Benutzer: admin / Passwort: admin-test-1234)
+services:
+  nextcloud:
+    image: nextcloud:${NC_VERSION:-latest}
+    ports:
+      - "8080:80"
+    environment:
+      SQLITE_DATABASE: nextcloud
+      NEXTCLOUD_ADMIN_USER: admin
+      NEXTCLOUD_ADMIN_PASSWORD: admin-test-1234
+      NEXTCLOUD_TRUSTED_DOMAINS: "localhost 127.0.0.1"
+    volumes:
+      - nextcloud:/var/www/html
+      # Der App-Ordner wird direkt eingebunden: Änderungen im Code sind nach
+      # einem Neuladen der Seite sofort sichtbar.
+      - ..:/opt/protokoll
+      - ./post-install.sh:/docker-entrypoint-hooks.d/post-installation/protokoll.sh:ro
+      - ./post-install.sh:/docker-entrypoint-hooks.d/before-starting/protokoll.sh:ro
+
+volumes:
+  nextcloud:

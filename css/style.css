@@ -1,0 +1,163 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+#protokoll-app {
+	display: flex;
+	width: 100%;
+	height: 100%;
+	min-height: 0;
+	overflow: hidden;
+	box-sizing: border-box;
+	color: var(--color-main-text, #222);
+	background: var(--color-main-background, #fff);
+}
+#protokoll-nav {
+	flex: 0 0 260px;
+	padding: 12px;
+	box-sizing: border-box;
+	border-right: 1px solid var(--color-border, #ddd);
+	background: var(--color-main-background-blur, var(--color-background-hover, #f7f7f7));
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	overflow: hidden;
+}
+#protokoll-nav .protokoll-new { flex: 0 0 auto; width: 100%; margin-bottom: 12px; }
+.protokoll-meetings { list-style: none; margin: 0; padding: 0; flex: 1 1 auto; min-height: 0; overflow-y: auto; }
+.protokoll-meetings li a {
+	display: flex; flex-direction: column;
+	padding: 8px 10px; border-radius: var(--border-radius-large, 8px);
+	color: inherit; text-decoration: none;
+}
+.protokoll-meetings li a:hover { background: var(--color-background-hover, #eee); }
+.protokoll-meetings li.active a { background: var(--color-primary-element-light, #dbe9f7); }
+.protokoll-meetings .date { font-weight: bold; }
+.protokoll-meetings .title { font-size: 0.9em; opacity: 0.8; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.protokoll-meetings .empty { opacity: 0.7; padding: 8px; }
+
+#protokoll-content { flex: 1 1 auto; height: 100%; padding: 16px 24px 48px; box-sizing: border-box; overflow: auto; min-width: 0; }
+.protokoll-loading { opacity: 0.7; }
+.protokoll-sheet { max-width: 1100px; }
+
+.protokoll-head { display: grid; grid-template-columns: 2fr 1fr; gap: 8px 16px; margin-bottom: 12px; }
+.protokoll-head .field { display: flex; flex-direction: column; font-weight: bold; }
+.protokoll-head .field span { font-size: 0.85em; opacity: 0.75; margin-bottom: 2px; }
+.protokoll-head .field-title input { font-size: 1.3em; font-weight: bold; }
+.protokoll-head .field-attendees { grid-column: 1 / 2; }
+.protokoll-head input, .protokoll-head textarea { width: 100%; font-weight: normal; box-sizing: border-box; }
+
+.protokoll-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
+.protokoll-toolbar .spacer { flex: 1; }
+.protokoll-toolbar select { max-width: 260px; }
+.protokoll-toolbar .toggle { display: inline-flex; align-items: center; gap: 4px; }
+.hint { opacity: 0.75; font-size: 0.9em; margin: 4px 0 10px; }
+
+.protokoll-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.protokoll-table th, .protokoll-table td { border: 1px solid var(--color-border-dark, #bbb); padding: 6px 8px; vertical-align: top; text-align: left; }
+.protokoll-table thead th { background: var(--color-background-dark, #ededed); }
+.protokoll-table .col-nr { width: 48px; text-align: center; font-weight: bold; }
+.protokoll-table .col-print { width: 56px; text-align: center; }
+.protokoll-table .col-actions { width: 150px; white-space: nowrap; }
+.protokoll-table td.empty { text-align: center; opacity: 0.7; padding: 24px; }
+.protokoll-table tr.not-included td { background: var(--color-background-hover, #f5f5f5); }
+.protokoll-table tr.not-included .col-content { opacity: 0.6; }
+
+.title-row { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+.top-title { flex: 1; font-weight: bold; border-color: transparent !important; background: transparent !important; margin: 0 !important; }
+.top-title:hover, .top-title:focus { border-color: var(--color-border-dark, #bbb) !important; }
+.top-title.is-new { color: #e00000; }
+.badge { font-size: 0.75em; padding: 1px 6px; border-radius: 10px; white-space: nowrap; }
+.badge.new { background: #ffe0e0; color: #b00000; }
+.badge.done { background: #e2f3e2; color: #256b25; }
+
+.content-view { white-space: pre-wrap; word-wrap: break-word; cursor: text; min-height: 2.4em; padding: 4px; border-radius: 4px; line-height: 1.45; }
+.content-view:hover, .content-view:focus { background: var(--color-background-hover, #f3f3f3); outline: none; }
+.content-view .line-add { color: #e00000; }
+.content-view .line-del { color: #e00000; text-decoration: line-through; opacity: 0.6; }
+.content-view .placeholder { opacity: 0.5; font-style: italic; }
+.content-edit { width: 100%; box-sizing: border-box; font-family: inherit; line-height: 1.45; resize: vertical; margin: 0; }
+
+.icon-btn { min-width: 30px !important; min-height: 30px !important; padding: 0 6px !important; margin: 0 1px !important; }
+.protokoll-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
+.status { font-size: 0.9em; opacity: 0.8; }
+.status.error { color: var(--color-error, #c00); opacity: 1; }
+#protokoll-app button.danger { color: var(--color-error-text, var(--color-error, #c00)) !important; background: transparent !important; border: 1px solid var(--color-error, #c00) !important; }
+
+.protokoll-newform { max-width: 560px; display: flex; flex-direction: column; gap: 10px; }
+.protokoll-newform label { display: flex; flex-direction: column; font-weight: bold; gap: 2px; }
+.protokoll-newform input, .protokoll-newform textarea { width: 100%; box-sizing: border-box; font-weight: normal; }
+
+@media (max-width: 800px) {
+	#protokoll-app { flex-direction: column; }
+	#protokoll-nav { flex-basis: auto; border-right: 0; border-bottom: 1px solid var(--color-border, #ddd); max-height: 260px; flex: 0 0 auto; }
+	.protokoll-head { grid-template-columns: 1fr; }
+	.protokoll-table .col-actions { width: 72px; white-space: normal; }
+}
+
+
+/* TOP meta (AK / Datum) */
+.meta-row { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0 0 4px 4px; }
+.meta-row label { display: inline-flex; align-items: center; gap: 4px; font-size: 0.9em; }
+.meta-row label span { font-weight: bold; opacity: 0.7; }
+.meta-row input { margin: 0 !important; min-height: 28px !important; height: 28px; width: 220px; }
+.meta-row input.changed { color: #e00000; }
+
+/* saved PDF notice */
+.saved-box { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 8px 12px; border-radius: var(--border-radius-large, 8px); margin: 6px 0; }
+.saved-box:empty { display: none; }
+.saved-box.ok { background: var(--color-success-hover, #e2f3e2); }
+.saved-box.error { background: var(--color-error-hover, #fde2e2); }
+.saved-box a.button { padding: 6px 12px; border-radius: var(--border-radius-element, 16px); background: var(--color-primary-element, #0082c9); color: var(--color-primary-element-text, #fff); text-decoration: none; }
+
+/* nav extras */
+.protokoll-navfoot { flex: 0 0 auto; margin: 8px 0 0; padding-top: 8px; border-top: 1px solid var(--color-border, #ddd); list-style: none; padding-left: 0; }
+.protokoll-navfoot a { display: block; padding: 8px 10px; border-radius: var(--border-radius-large, 8px); color: inherit; text-decoration: none; }
+.protokoll-navfoot a:hover { background: var(--color-background-hover, #eee); }
+.protokoll-navfoot li.active a { background: var(--color-primary-element-light, #dbe9f7); }
+
+/* archive */
+.protokoll-archive { max-width: 1000px; }
+.protokoll-archive .search { width: 100%; max-width: 480px; margin: 8px 0 12px; }
+.archive-item { border: 1px solid var(--color-border, #ddd); border-radius: var(--border-radius-large, 8px); padding: 10px 14px; margin-bottom: 10px; }
+.archive-item h3 { margin: 0 0 4px; font-size: 1.1em; display: flex; align-items: center; gap: 8px; }
+.archive-item .sub { font-size: 0.9em; opacity: 0.75; margin-bottom: 6px; }
+.archive-item .content { white-space: pre-wrap; line-height: 1.45; }
+.archive-item .actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.archive-item mark { background: #fff3a0; color: inherit; padding: 0; }
+.history { margin-top: 10px; border-left: 3px solid var(--color-primary-element, #0082c9); padding-left: 12px; }
+.history .h-entry { margin-bottom: 10px; }
+.history .h-date { font-weight: bold; }
+.history .h-content { white-space: pre-wrap; }
+
+/* settings */
+.protokoll-settings { max-width: 560px; display: flex; flex-direction: column; gap: 10px; }
+.protokoll-settings label { display: flex; flex-direction: column; gap: 2px; font-weight: bold; }
+.protokoll-settings input { width: 100%; box-sizing: border-box; font-weight: normal; }
+.protokoll-settings code { font-size: 0.95em; }
+
+/* export dropdown */
+.export-menu { position: relative; }
+.export-menu > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; min-height: 34px; padding: 0 14px; border-radius: var(--border-radius-element, 16px); background: var(--color-primary-element-light, #e6f0f9); color: var(--color-primary-element-light-text, #00324f); font-weight: bold; }
+.export-menu > summary::-webkit-details-marker { display: none; }
+.export-list { position: absolute; right: 0; top: calc(100% + 4px); z-index: 50; min-width: 220px; padding: 4px; border-radius: var(--border-radius-large, 8px); background: var(--color-main-background, #fff); box-shadow: 0 2px 12px var(--color-box-shadow, rgba(0,0,0,.25)); display: flex; flex-direction: column; }
+.export-list button { display: flex !important; flex-direction: column; align-items: flex-start !important; width: 100%; margin: 0 !important; border: 0 !important; background: transparent !important; padding: 8px 12px !important; height: auto !important; text-align: left; border-radius: var(--border-radius-large, 8px) !important; }
+.export-list button:hover { background: var(--color-background-hover, #f0f0f0) !important; }
+.export-list button span { font-weight: normal; font-size: 0.85em; opacity: 0.7; }
+
+/* Reflexion (purple) */
+.reflection-add { margin: 4px 0 0 0 !important; min-height: 26px !important; padding: 0 10px !important; font-size: 0.85em; color: #6a1b9a !important; background: transparent !important; border: 1px dashed #b38bd1 !important; }
+.reflection-box { margin-top: 8px; padding: 6px 8px; border-left: 3px solid #8e44ad; background: rgba(142, 68, 173, 0.06); border-radius: 4px; }
+.reflection-label { font-weight: bold; font-size: 0.85em; color: #6a1b9a; margin-bottom: 2px; }
+.reflection-edit { width: 100%; box-sizing: border-box; font-family: inherit; line-height: 1.45; margin: 0; resize: vertical; background: transparent !important; }
+.badge.reflection { background: #efe3f7 !important; color: #6a1b9a !important; border: 0 !important; cursor: pointer; min-height: 0 !important; height: auto !important; padding: 1px 8px !important; margin: 0 !important; font-weight: normal; font-size: 0.75em; }
+.reflection-hit { margin-top: 4px; color: #6a1b9a; }
+.archive-item .content.muted { opacity: 0.55; font-style: italic; }
+.archive-item .actions .spacer { flex: 1; }
+.archive-item button.danger { color: var(--color-error-text, var(--color-error, #c00)) !important; background: transparent !important; border: 1px solid var(--color-error, #c00) !important; }
+.archive-item .danger-zone { margin-left: auto; display: inline-flex; gap: 8px; }
+
+/* delete button in the Sitzungen list */
+.protokoll-meetings li { position: relative; }
+.protokoll-meetings li a { padding-right: 40px !important; }
+.protokoll-meetings .meeting-delete { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); min-width: 30px !important; min-height: 30px !important; width: 30px; height: 30px; padding: 0 !important; margin: 0 !important; border: 0 !important; background: transparent !important; opacity: 0; color: #7a7a7a !important; display: inline-flex !important; align-items: center; justify-content: center; border-radius: 50% !important; }
+.protokoll-meetings li:hover .meeting-delete, .protokoll-meetings li.active .meeting-delete, .protokoll-meetings .meeting-delete:focus { opacity: 1; }
+.protokoll-meetings .meeting-delete:hover { opacity: 1; color: #555 !important; background: var(--color-background-dark, #e5e5e5) !important; }
+@media (hover: none) { .protokoll-meetings .meeting-delete { opacity: 0.6; } }
